@@ -1,0 +1,17 @@
+{
+  "name": "Pickup",
+  "short_name": "Pickup",
+  "description": "Keep the thread of deep work when your day keeps breaking it.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c3735",
+  "theme_color": "#0c3735",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Park a note", "url": "./#now" },
+    { "name": "Progress", "url": "./#progress" }
+  ]
+}

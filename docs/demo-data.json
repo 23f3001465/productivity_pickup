@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "threads": [
+    {
+      "id": "sd",
+      "title": "Get really good at system design",
+      "why": "Design a chat app end to end and defend every choice",
+      "state": "You sketched the consistent-hashing ring and saw virtual nodes even out load. You were about to work out where replicas live when a node dies.",
+      "steps": {
+        "tiny": "Write from memory the three reasons virtual nodes help",
+        "step": "Sketch what happens to keys when server B dies with 2 replicas",
+        "deep": "Design message storage for a 1:1 chat app, partitioned by conversation id"
+      },
+      "question": "Do replicas go to the next physical node or the next virtual one?",
+      "recall": "Without looking: why did adding a cache node stop reshuffling every key?",
+      "stuck": false,
+      "unstick": "",
+      "focus": true,
+      "pace": 1.4,
+      "sessions": 9,
+      "createdAt": 1795195825661,
+      "lastTouchedAt": 1796905825661,
+      "archived": false
+    },
+    {
+      "id": "rs",
+      "title": "Learn Rust",
+      "why": "Ship a small CLI that I actually use",
+      "state": "You got the borrow checker error on line 42: you're holding a reference into the vec while pushing to it.",
+      "steps": {
+        "tiny": "Reread the 'references and borrowing' summary box",
+        "step": "Rewrite the loop to collect indices first, then push",
+        "deep": "Finish the file-walker CLI with clap and error handling"
+      },
+      "question": "Why can't I push while a slice of the same vec is alive?",
+      "recall": "What exactly did the compiler say on line 42?",
+      "stuck": false,
+      "unstick": "",
+      "focus": false,
+      "pace": 1.0,
+      "sessions": 5,
+      "createdAt": 1794763825661,
+      "lastTouchedAt": 1796578225661,
+      "archived": false
+    },
+    {
+      "id": "dsa",
+      "title": "DSA: dynamic programming",
+      "why": "Solve medium DP problems in 25 minutes without hints",
+      "state": "Third attempt at Coin Change: your recursion is right but you keep getting the base case wrong for amount 0.",
+      "steps": {
+        "tiny": "Trace coin change for amount 3 with coins [1,2] by hand",
+        "step": "Write the bottom-up table version without looking",
+        "deep": "Do 3 new medium DP problems, timing each"
+      },
+      "question": "",
+      "recall": "",
+      "stuck": true,
+      "unstick": "Stop coding. Fill the DP table on paper for amounts 0 to 5 first, then translate it.",
+      "focus": false,
+      "pace": 1.2,
+      "sessions": 6,
+      "createdAt": 1794331825661,
+      "lastTouchedAt": 1796232625661,
+      "archived": false
+    }
+  ],
+  "notes": [
+    {
+      "id": "n0",
+      "threadId": "sd",
+      "at": 1795800625661,
+      "text": "Watched the intro on load balancers. L4 vs L7 makes sense now.",
+      "kind": "done",
+      "minutes": 22,
+      "step": "Watch one intro",
+      "size": "tiny",
+      "learned": "L4 balances on connections, L7 can route on request content"
+    },
+    {
+      "id": "n1",
+      "threadId": "sd",
+      "at": 1795973425661,
+      "text": "Read about caching layers, interrupted by a call",
+      "kind": "interrupted",
+      "minutes": 9,
+      "step": "",
+      "size": "",
+      "learned": ""
+    },
+    {
+      "id": "n2",
+      "threadId": "sd",
+      "at": 1796146225661,
+      "text": "Cache-aside vs write-through: write-through doubles write latency, not worth it for our reads-heavy case",
+      "kind": "done",
+      "minutes": 31,
+      "step": "Compare cache strategies",
+      "size": "step",
+      "learned": "Ruled out write-through for a read-heavy chat history"
+    },
+    {
+      "id": "n3",
+      "threadId": "sd",
+      "at": 1796405425661,
+      "text": "Started consistent hashing. confused why adding a node doesn't move everything",
+      "kind": "park",
+      "minutes": 0,
+      "step": "",
+      "size": "",
+      "learned": ""
+    },
+    {
+      "id": "n4",
+      "threadId": "sd",
+      "at": 1796578225661,
+      "text": "Turns out consistent hashing only moves keys between neighbours on the ring",
+      "kind": "done",
+      "minutes": 27,
+      "step": "Read consistent hashing",
+      "size": "step",
+      "learned": "Adding a node only moves keys from its neighbour on the ring"
+    },
+    {
+      "id": "n5",
+      "threadId": "sd",
+      "at": 1796751025661,
+      "text": "Virtual nodes even out load when servers differ in size",
+      "kind": "done",
+      "minutes": 44,
+      "step": "Sketch the ring",
+      "size": "step",
+      "learned": "Virtual nodes spread load when servers have different capacity"
+    },
+    {
+      "id": "n6",
+      "threadId": "sd",
+      "at": 1796905825661,
+      "text": "Started on replicas, got pulled into dinner. Was about to check: next physical or next virtual node?",
+      "kind": "interrupted",
+      "minutes": 12,
+      "step": "",
+      "size": "",
+      "learned": ""
+    },
+    {
+      "id": "n7",
+      "threadId": "rs",
+      "at": 1795887025661,
+      "text": "Chapter 4 ownership. moves vs copies clicked",
+      "kind": "done",
+      "minutes": 35,
+      "step": "Read ch4",
+      "size": "step",
+      "learned": "Types that implement Copy are copied, everything else moves"
+    },
+    {
+      "id": "n8",
+      "threadId": "rs",
+      "at": 1796319025661,
+      "text": "Tried to write the file walker, borrow checker fight on line 42",
+      "kind": "park",
+      "minutes": 0,
+      "step": "",
+      "size": "",
+      "learned": ""
+    },
+    {
+      "id": "n9",
+      "threadId": "rs",
+      "at": 1796578225661,
+      "text": "Holding a reference into the vec while pushing. That's the bug.",
+      "kind": "done",
+      "minutes": 18,
+      "step": "Fix line 42",
+      "size": "tiny",
+      "learned": "Can't mutate a vec while a borrow of it is alive"
+    },
+    {
+      "id": "n10",
+      "threadId": "dsa",
+      "at": 1795714225661,
+      "text": "Fibonacci memo, easy",
+      "kind": "done",
+      "minutes": 15,
+      "step": "Warm-up",
+      "size": "tiny",
+      "learned": "Memoisation turns exponential recursion into linear"
+    },
+    {
+      "id": "n11",
+      "threadId": "dsa",
+      "at": 1796059825661,
+      "text": "Coin change, base case wrong",
+      "kind": "park",
+      "minutes": 0,
+      "step": "",
+      "size": "",
+      "learned": ""
+    },
+    {
+      "id": "n12",
+      "threadId": "dsa",
+      "at": 1796146225661,
+      "text": "Coin change again, base case still wrong",
+      "kind": "park",
+      "minutes": 0,
+      "step": "",
+      "size": "",
+      "learned": ""
+    },
+    {
+      "id": "n13",
+      "threadId": "dsa",
+      "at": 1796232625661,
+      "text": "Coin change: still stuck on amount 0",
+      "kind": "done",
+      "minutes": 28,
+      "step": "Coin change",
+      "size": "step",
+      "learned": "Ruled out greedy: it fails for coins [1,3,4] amount 6"
+    }
+  ],
+  "strays": [
+    {
+      "id": "s1",
+      "at": 1796905825661,
+      "text": "Ask Riya about the mock interview slot",
+      "done": false
+    },
+    {
+      "id": "s2",
+      "at": 1796751025661,
+      "text": "Look up how Discord stores messages",
+      "done": false
+    }
+  ],
+  "session": null,
+  "settings": {
+    "apiKey": "",
+    "model": "claude-sonnet-5-5",
+    "onboarded": true
+  }
+}
